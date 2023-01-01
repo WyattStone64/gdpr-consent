@@ -1,0 +1,92 @@
+{
+	"name": "gdpr-consent",
+	"version": "6.1.0",
+	"description": "GDPR banner to comply with the European cookie law. Inspired by tarteaucitronjs.",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lesjoursfr/gdpr-consent.git"
+	},
+	"homepage": "https://github.com/lesjoursfr/gdpr-consent#readme",
+	"bugs": {
+		"url": "https://github.com/lesjoursfr/gdpr-consent/issues"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"engines": {
+		"node": "22.x || 24.x || 26.x"
+	},
+	"browserslist": [
+		"> 1%",
+		"last 3 versions",
+		"not dead"
+	],
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"type": "module",
+	"scripts": {
+		"freshlock": "rm -rf node_modules/ && rm .yarn/install-state.gz && rm yarn.lock && yarn",
+		"eslint-check": "eslint",
+		"eslint-fix": "eslint --fix",
+		"stylelint-check": "stylelint **/*.scss",
+		"stylelint-fix": "stylelint **/*.scss --fix",
+		"prettier-check": "prettier --check .",
+		"prettier-fix": "prettier --write .",
+		"build-esm": "tsc && node assets.js",
+		"build-browser": "webpack --mode production --config ./server/webpack.config.js --progress",
+		"build": "npm run build-esm && npm run build-browser",
+		"server": "webpack serve --mode development --config ./server/webpack.config.js --hot --open"
+	},
+	"keywords": [
+		"cookie",
+		"law",
+		"RGPD",
+		"GDPR"
+	],
+	"dependencies": {
+		"@lesjoursfr/browser-tools": "^3.1.4",
+		"js-cookie": "^3.0.8"
+	},
+	"devDependencies": {
+		"@babel/core": "7.29.7",
+		"@babel/preset-env": "7.29.7",
+		"@eslint/js": "10.0.1",
+		"@tsconfig/next": "2.0.6",
+		"@types/babel__core": "7.20.5",
+		"@types/babel__preset-env": "7.10.0",
+		"@types/facebook-js-sdk": "3.3.13",
+		"@types/fs-extra": "11.0.4",
+		"@types/js-cookie": "3.0.6",
+		"@types/node": "24.12.4",
+		"@types/webpack-env": "1.18.8",
+		"babel-loader": "10.1.1",
+		"css-loader": "7.1.4",
+		"cssnano": "8.0.1",
+		"eslint": "10.4.1",
+		"eslint-config-prettier": "10.1.8",
+		"fs-extra": "11.3.5",
+		"globals": "17.6.0",
+		"mini-css-extract-plugin": "2.10.2",
+		"minimizer-webpack-plugin": "5.6.1",
+		"postcss": "8.5.15",
+		"prettier": "3.8.3",
+		"sass": "1.100.0",
+		"sass-loader": "17.0.0",
+		"stylelint": "17.12.0",
+		"stylelint-config-standard-scss": "17.0.0",
+		"ts-loader": "9.6.0",
+		"ts-node": "10.9.2",
+		"typescript": "6.0.3",
+		"typescript-eslint": "8.60.1",
+		"webpack": "5.107.2",
+		"webpack-cli": "7.0.3",
+		"webpack-dev-server": "5.2.4"
+	},
+	"dependenciesMeta": {
+		"@parcel/watcher": {
+			"built": true
+		}
+	},
+	"packageManager": "yarn@4.16.0"
+}
